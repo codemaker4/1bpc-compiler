@@ -1,5 +1,5 @@
-from tokenizer import Token, TokenType, get_token_type_name
-from onebpc_macros import MACROS
+from compiler.tokenizer import Token, TokenType, get_token_type_name
+from compiler.onebpc_macros import MACROS
 
 
 def preprocess_tokens(tokens: list[Token]) -> list[Token]:

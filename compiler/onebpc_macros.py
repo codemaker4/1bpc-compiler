@@ -1,5 +1,5 @@
-from macro import Macro
-from tokenizer import Token, TokenType, get_token_value_as_int
+from compiler.macro import Macro
+from compiler.tokenizer import Token, TokenType, get_token_value_as_int
 
 MACROS: list[Macro] = []
 

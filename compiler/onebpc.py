@@ -1,5 +1,5 @@
-from tokenizer import TokenType
-from instruction import Instruction
+from compiler.tokenizer import TokenType
+from compiler.instruction import Instruction
 
 INSTRUCTIONS: list[Instruction] = [
     Instruction("0000000000", ["halt", "h"]),

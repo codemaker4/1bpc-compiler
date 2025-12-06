@@ -1,5 +1,5 @@
 from pathlib import Path
-from memory_map import Memory_Map
+from compiler.memory_map import Memory_Map
 import json
 
 DEFAULT_FILE_PATH = ("C:/Program Files (x86)/Steam/steamapps/workshop/content/"

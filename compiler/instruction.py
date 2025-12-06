@@ -1,4 +1,4 @@
-from tokenizer import TokenType
+from compiler.tokenizer import TokenType
 
 
 class Instruction:

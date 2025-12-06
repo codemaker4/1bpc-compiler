@@ -1,4 +1,4 @@
-from tokenizer import Token, TokenType
+from compiler.tokenizer import Token, TokenType
 from typing import Callable
 
 

@@ -1,6 +1,6 @@
-from tokenizer import Token, TokenType, get_token_type_name
+from compiler.tokenizer import Token, TokenType, get_token_type_name
 from enum import Enum
-from onebpc import INSTRUCTIONS
+from compiler.onebpc import INSTRUCTIONS
 
 
 class NoteType(Enum):

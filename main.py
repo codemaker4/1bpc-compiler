@@ -1,9 +1,9 @@
 # Compiles programs for the 1bpc architecture.
 
-from tokenizer import tokenize, convert_numbers_to_binary
-from memory_map import Memory_Map, NoteType
-from preprocessor import preprocess_tokens
-from export import export_memory_map
+from compiler.tokenizer import tokenize, convert_numbers_to_binary
+from compiler.memory_map import Memory_Map, NoteType
+from compiler.preprocessor import preprocess_tokens
+from compiler.export import export_memory_map
 import time
 
 
