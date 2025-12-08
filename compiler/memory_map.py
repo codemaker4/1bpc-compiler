@@ -22,6 +22,48 @@ class Memory_Map:
 
         self._convert_to_binary()
 
+    @staticmethod
+    def from_json(json_str: str) -> "Memory_Map":
+        import json
+        data = json.loads(json_str)
+        memory_map = Memory_Map([])
+        memory_map.map = [
+            [Token(**vars_dict) for vars_dict in tokens]
+            for tokens in data["map"]
+        ]
+        memory_map.binary = data["binary"]
+        memory_map.labels = data["labels"]
+        memory_map.notes = [
+            (
+                note["address"],
+                note["line_nr"],
+                NoteType[note["type"]],
+                note["message"],
+            )
+            for note in data["notes"]
+        ]
+        return memory_map
+
+    def export_to_json(self) -> str:
+        import json
+        return json.dumps({
+            "map": [
+                [vars(token) for token in tokens]
+                for tokens in self.map
+            ],
+            "binary": self.binary,
+            "labels": self.labels,
+            "notes": [
+                {
+                    "address": note[0],
+                    "line_nr": note[1],
+                    "type": note[2].name,
+                    "message": note[3],
+                }
+                for note in self.notes
+            ],
+        })
+
     def _process_tokens(self):
         # This function processes the list of tokens and builds the memory map.
         # Initialize memory map and labels.
@@ -390,6 +432,3 @@ class Memory_Map:
                 f"{first_token.type} during binary conversion."
             ))
             return "0" * WORD_LENGTH
-
-    def export_labels(self) -> dict[str, int]:
-        return self.labels.copy()
