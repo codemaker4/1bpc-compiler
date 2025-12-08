@@ -390,3 +390,6 @@ class Memory_Map:
                 f"{first_token.type} during binary conversion."
             ))
             return "0" * WORD_LENGTH
+
+    def export_labels(self) -> dict[str, int]:
+        return self.labels.copy()
