@@ -432,3 +432,6 @@ class Memory_Map:
                 f"{first_token.type} during binary conversion."
             ))
             return "0" * WORD_LENGTH
+
+    def export_binary_as_ints(self) -> list[int]:
+        return [int(bin_str, 2) for bin_str in self.binary]
