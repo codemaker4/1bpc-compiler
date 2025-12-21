@@ -20,6 +20,11 @@ conditionally jump based on whether or not there has been an input pulse since t
 ## Loading constant data from program ROM into RAM
 This is admittedly a bit of an afterthought. This is done with the load instruction. Usually the 4 bit operand here is the constant / immediate data to be loaded into RAM. You can load a multiple of 4 bits by using the instruction multiple times, as the C register ends up one bit after the last bit written by the previous load instruction.
 
+## Exmaple programs
+You can look at some of the test programs I wrote in the `tests` folder. Note that some of these are unfinished.
+- `tests/cm4demo.txt` is the cm4-screensaver demo.
+- `tests/fib-112.txt` is a 112-bit Fibonacci number calculator.
+
 ## Compiler syntax
 ### Comments
 Any text after `;`, `//` or `#` on the same line is considered a comment. It is ignored by the compiler, but can be shown in the output file by setting the `--note-level` option to `comment` or `info`.
