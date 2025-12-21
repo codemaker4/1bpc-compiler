@@ -1,0 +1,35 @@
+binary value,name,short name,description
+0000000000,halt,h,stop the computer until a user intervines
+0000000001,wait,w,pulse the trigger output and wait until the trigger input is pulsed
+0000000010,trigger,t,pulse the trigger output without waiting
+0000000011,set_carry,cs,set the carry bit to 1
+0000000100,reset_carry,cr,set the carry bit to 0
+0000000101,invert_carry,ci,invert the carry bit
+0000000110,move_a_to_b,mb,Copy address A to the B register
+0000000111,move_a_to_c,mc,Copy address A to the C register
+0000001000,swap_a_b,sb,Swap the addresses in the A and B registers
+0000001001,swap_a_c,sc,Swap the addresses in the A and C registers
+0000001010,jump,ji,reads the next line of code and stores that value in the program counter
+0000001011,jump_if_triggered,jt,same but only if the input trigger was pulsed since the last time it was checked (wait or this jump condition)
+0000001100,jump_if_a_0,ja0,same but only if the bit at address A is 0
+0000001101,jump_if_a_1,ja1,same but only if the bit at address A is 1
+0000001110,jump_if_carry_0,jc0,same but only if the carry is not set
+0000001111,jump_if_carry_1,jc1,same but only if the carry is set
+000001cccc,add,+,"add bit A and bit B and store the value in C. Uses old carry as carry in and sets new carry to carry out. Also increments A, B and C. Repeats c times."
+000010cccc,subtract,-,"same as add, but for subtract"
+000011cccc,move_data,md,"copy bit A to bit C, also increments A and C. Repeats c times."
+000100cccc,and,ba,"and A and B to C, increments A, B and C. Repeats c times."
+000101cccc,or,bo,same as and but for or
+000110cccc,xor,bx,same as and but for xor
+000111cccc,nand,bna,"same as and, but for nand"
+001000cccc,nor,bno,"same as and, but for nor"
+001001cccc,nxor,bnx,"same as and, but for xor"
+001010cccc,any,by,"ors bit A with carry, stores new value in carry. Also increments A. Repeats c times. Handy for checking if a sequence of bits is all zeros"
+001011cccc,checksum,bc,"xors bit A with carry, stores new value in carry. Also increments A. Repeats c times."
+001100cccc,increment_a,ia,incremets A c times
+001101cccc,increment_b,ib,incremets B c times
+001110cccc,Increment_c,ic,incremets C c times
+001111vvvv,load,l,"loads the 4 bit value in the 4 bits at address C, incrementing C 4 times"
+01vvvvvvvv,set_a,aa,sets A to the address V
+10vvvvvvvv,set_b,ab,sets B to the address V
+11vvvvvvvv,set_c,ac,sets C to the address V
